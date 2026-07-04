@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Master - To-Do App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">Task Master</h1>
+                <p class="app-subtitle">Organize your day with style</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section">
+                <h2>Add New Task</h2>
+                <form class="task-form" id="taskForm">
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="taskInput" 
+                            class="task-input" 
+                            placeholder="What needs to be done?"
+                            required
+                        >
+                        <button type="submit" class="add-btn">Add Task</button>
+                    </div>
+
+                    <div class="datetime-group">
+                        <div class="datetime-field">
+                            <label for="dueDateInput">Due Date</label>
+                            <input type="date" id="dueDateInput" class="date-input">
+                        </div>
+                        <div class="datetime-field">
+                            <label for="dueTimeInput">Due Time</label>
+                            <input type="time" id="dueTimeInput" class="time-input">
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Bento Grid Container -->
+            <div class="bento-grid">
+                <!-- Today's Tasks -->
+                <section class="grid-item today-section">
+                    <div class="section-header">
+                        <h2>📅 Today</h2>
+                        <span class="task-count" id="todayCount">0</span>
+                    </div>
+                    <ul class="tasks-list" id="todayTasks"></ul>
+                </section>
+
+                <!-- Upcoming Tasks -->
+                <section class="grid-item upcoming-section">
+                    <div class="section-header">
+                        <h2>📆 Upcoming</h2>
+                        <span class="task-count" id="upcomingCount">0</span>
+                    </div>
+                    <ul class="tasks-list" id="upcomingTasks"></ul>
+                </section>
+
+                <!-- Completed Tasks -->
+                <section class="grid-item completed-section">
+                    <div class="section-header">
+                        <h2>✅ Completed</h2>
+                        <span class="task-count" id="completedCount">0</span>
+                    </div>
+                    <ul class="tasks-list" id="completedTasks"></ul>
+                </section>
+
+                <!-- No Due Date Tasks -->
+                <section class="grid-item other-section">
+                    <div class="section-header">
+                        <h2>∞ No Date</h2>
+                        <span class="task-count" id="noDueCount">0</span>
+                    </div>
+                    <ul class="tasks-list" id="noDueTasks"></ul>
+                </section>
+
+                <!-- Stats Card -->
+                <section class="grid-item stats-section">
+                    <div class="stats-content">
+                        <div class="stat">
+                            <span class="stat-number" id="totalTasks">0</span>
+                            <span class="stat-label">Total Tasks</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" id="completionRate">0%</span>
+                            <span class="stat-label">Completion Rate</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quick Actions -->
+                <section class="grid-item actions-section">
+                    <div class="actions-header">Quick Actions</div>
+                    <div class="actions-grid">
+                        <button class="action-btn" id="clearCompletedBtn">
+                            <span class="action-icon">🗑️</span>
+                            <span>Clear Done</span>
+                        </button>
+                        <button class="action-btn" id="exportBtn">
+                            <span class="action-icon">📥</span>
+                            <span>Export</span>
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Task</h2>
+                <button class="modal-close" id="closeModalBtn">✕</button>
+            </div>
+            <form id="editForm">
+                <input type="hidden" id="editTaskId">
+                <input 
+                    type="text" 
+                    id="editTaskInput" 
+                    class="task-input" 
+                    placeholder="Task description"
+                >
+                <div class="datetime-group">
+                    <div class="datetime-field">
+                        <label for="editDueDateInput">Due Date</label>
+                        <input type="date" id="editDueDateInput" class="date-input">
+                    </div>
+                    <div class="datetime-field">
+                        <label for="editDueTimeInput">Due Time</label>
+                        <input type="time" id="editDueTimeInput" class="time-input">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelEditBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
